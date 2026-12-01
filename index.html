@@ -156,7 +156,7 @@ document.getElementById('readerFields').innerHTML=fields.filter(([k,v])=>!!v).ma
 document.getElementById('readerStory').innerHTML=p.story.split(/\n\s*\n/).filter(Boolean).map(s=>`<p>${es(s).replaceAll('\n','<br>')}</p>`).join('')||'<p>아직 작성되지 않은 이야기입니다.</p>';
 const assets=(p.gallery||[]).map(a=>({...a}));
 window.__currentAssets=assets;
-document.getElementById('readerAssets').innerHTML=assets.length?assets.map((a,j)=>`<button class="asset" data-asset-index="${j}" aria-label="${es(a.caption||'이미지 '+(j+1))} 확대"><img class="asset-photo" src="${es(a.src)}" alt="" decoding="async"></button>`).join(''):'<p class="assets-empty">아직 등록된 이미지가 없습니다.</p>';layoutAssets();
+document.getElementById('readerAssets').innerHTML=assets.length?assets.map((a,j)=>`<button class="asset" data-asset-index="${j}" aria-label="${es(a.caption||'이미지 '+(j+1))} 확대"><img class="asset-photo" src="${es(a.src)}" alt="" loading="lazy" decoding="async"></button>`).join(''):'<p class="assets-empty">아직 등록된 이미지가 없습니다.</p>';layoutAssets();
 document.querySelector('#pane-assets > p').textContent=`VISUAL ARCHIVE / ${assets.length} IMAGES`;
 document.querySelectorAll('.reader-tab').forEach(el=>{const on=el.dataset.pane==='profile';el.classList.toggle('current',on);el.setAttribute('aria-selected',on)});
 document.querySelectorAll('.reader-pane').forEach(el=>el.classList.toggle('on',el.id==='pane-profile'));
@@ -171,10 +171,8 @@ const sides=[...document.querySelectorAll('.side-index a')];const ids=['begin','
 
 function layoutAssets(){const box=document.getElementById('readerAssets');const items=[...box.querySelectorAll('.asset')].sort((a,b)=>a.dataset.assetIndex-b.dataset.assetIndex);if(!items.length)return;
 const n=window.matchMedia('(max-width:480px)').matches?2:3;
-const cols=Array.from({length:n},()=>{const c=document.createElement('div');c.className='asset-col';return c});const h=new Array(n).fill(0);
-items.forEach(it=>{const im=it.querySelector('img');const r=(im&&im.naturalWidth)?im.naturalHeight/im.naturalWidth:1;let k=0;for(let j=1;j<n;j++)if(h[j]<h[k]-0.05)k=j;cols[k].appendChild(it);h[k]+=r+0.04;
-if(im&&!im.naturalWidth&&!im.dataset.wait){im.dataset.wait=1;im.addEventListener('load',()=>{clearTimeout(window.__layT);window.__layT=setTimeout(layoutAssets,60)},{once:true})}});
-box.replaceChildren(...cols)}
+const cols=Array.from({length:n},()=>{const c=document.createElement('div');c.className='asset-col';return c});
+items.forEach((it,i)=>cols[i%n].appendChild(it));box.replaceChildren(...cols)}
 window.matchMedia('(max-width:480px)').addEventListener('change',layoutAssets);
 let lbIndex=0;
 function showAsset(i){const list=window.__currentAssets||[];const n=list.length;if(!n)return;lbIndex=(i+n)%n;const asset=list[lbIndex];
