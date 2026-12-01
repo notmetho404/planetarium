@@ -58,6 +58,12 @@ content:
           - name: quote
             label: "대표 대사"
             type: string
+          - name: ddayLabel
+            label: "디데이 이름 (선택 · 예: 구월이랑 만난 지)"
+            type: string
+          - name: ddayDate
+            label: "디데이 기준 날짜 (비우면 안 보여요 · 지난 날짜면 D+, 앞날이면 D-)"
+            type: date
           - name: story
             label: "이야기 (FRAGMENTS 탭) — 빈 줄로 문단을 나눠요"
             type: text
