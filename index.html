@@ -83,12 +83,12 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-grad
 @media(min-width:751px){.spread{align-items:start}.spread-visual{position:sticky;top:64px;height:calc(100vh - 64px);min-height:560px}}
 .name-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .name-col{min-width:0}
-.dday{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-bottom:30px;padding-left:22px;border-left:1px solid #a49d9366}
+.dday{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-bottom:30px}
 .dday[hidden]{display:none}
-.dday-label{font:10px var(--kr);letter-spacing:.12em;color:#a52a3a}
-.dday-num{font:italic 400 clamp(30px,2.6vw,44px)/1 var(--serif);color:#2a2326;letter-spacing:.02em}
-.dday-date{font:9px var(--mono);letter-spacing:.2em;color:#8a817b}
-@media(max-width:600px){.name-row{flex-direction:column;align-items:flex-start;gap:0}.dday{align-items:flex-start;text-align:left;margin:-8px 0 24px;padding-left:12px;border-left:2px solid #a52a3a66}.dday-num{font-size:28px}}
+.dday-label{font:500 15px/1.3 var(--kr);letter-spacing:-.01em;color:#3a3134}
+.dday-num{font:italic 400 34px/1 var(--serif);color:#a52a3a;letter-spacing:.01em}
+.dday-date{font:12px var(--mono);letter-spacing:.12em;color:#5f5752}
+@media(max-width:600px){.name-row{flex-direction:column;align-items:flex-start;gap:0}.dday{align-items:flex-start;text-align:left;margin:-6px 0 24px;gap:6px}.dday-num{font-size:30px}}
 </style>
 </head>
 <body>
@@ -147,7 +147,7 @@ const [y,m,d]=p.ddayDate.split('-').map(Number);const start=new Date(y,m-1,d);co
 const diff=Math.round((today-start)/86400000);
 document.getElementById('readerDdayNum').textContent=diff>=0?'D+'+(diff+1):'D-'+(-diff);
 document.getElementById('readerDdayLabel').textContent=p.ddayLabel||'D-DAY';
-document.getElementById('readerDdayDate').textContent=p.ddayDate.replace(/-/g,'. ');box.hidden=false}
+document.getElementById('readerDdayDate').textContent=p.ddayDate.replace(/-/g,'.');box.hidden=false}
 function cleanRecords(source){return (Array.isArray(source)?source:[]).filter(Boolean).map((p,i)=>({id:p.id||'entry-'+i,name:String(p.name||'이름 없음'),roman:String(p.roman||''),mark:String(p.mark||p.name?.slice(0,1)||'✳'),type:String(p.type||'미분류'),role:String(p.role||''),age:String(p.age||''),tone:String(p.tone||''),quote:String(p.quote||''),story:String(p.story||''),ddayLabel:String(p.ddayLabel||'').trim(),ddayDate:/^\d{4}-\d{2}-\d{2}/.test(String(p.ddayDate||''))?String(p.ddayDate).slice(0,10):'',art:({moon:1,bot:1,arch:1,type:1,veil:1,stars:1}[p.art]?p.art:'bot'),cover:safeSrc(p.cover),gallery:Array.isArray(p.gallery)?p.gallery.filter(a=>a&&safeSrc(a.src)).map(a=>({src:a.src,caption:String(a.caption||''),creditName:String(a.creditName||'').trim(),creditUrl:/^https?:\/\//i.test(String(a.creditUrl||'').trim())?String(a.creditUrl).trim():''})):[]}))}
 
 const reader=document.getElementById('reader'), indexSheet=document.getElementById('indexSheet'), lightbox=document.getElementById('lightbox');let current=0, lastFocus=null;
