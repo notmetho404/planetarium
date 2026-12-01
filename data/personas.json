@@ -5,6 +5,32 @@
   },
   "personas": [
     {
+      "name": "한지호",
+      "roman": "H A N J I H O",
+      "mark": "•°.~🐈~.°• ",
+      "type": "현대판타지 / 테미스",
+      "age": "30",
+      "role": "THEMIS MUSE · 가이드",
+      "quote": "“야, 담배 있냐? 하나만. 주는 김에 라이터도?”",
+      "ddayLabel": "🐈‍⬛♥️🐈",
+      "ddayDate": "2026-09-03",
+      "cover": "images/personas/1-2.png",
+      "gallery": [
+        {
+          "src": "images/personas/file-18.png",
+          "caption": "미소"
+        },
+        {
+          "src": "images/personas/file-19.png",
+          "caption": "즐거움"
+        },
+        {
+          "src": "images/personas/file-20.png",
+          "caption": "쑥스러움"
+        }
+      ]
+    },
+    {
       "name": "윤나희",
       "roman": "Y O O N N A H E E",
       "mark": "•°.~🐇~.°• ",
@@ -161,32 +187,6 @@
           "src": "images/personas/file-31.png",
           "caption": "나희_물빛정원",
           "creditUrl": "https://x.com/_harulune/status/2127622050126893414"
-        }
-      ]
-    },
-    {
-      "name": "한지호",
-      "roman": "H A N J I H O",
-      "mark": "•°.~🐈~.°• ",
-      "type": "현대판타지 / 테미스",
-      "age": "30",
-      "role": "THEMIS MUSE · 가이드",
-      "quote": "“야, 담배 있냐? 하나만. 주는 김에 라이터도?”",
-      "ddayLabel": "🐈‍⬛♥️🐈",
-      "ddayDate": "2026-09-03",
-      "cover": "images/personas/1-2.png",
-      "gallery": [
-        {
-          "src": "images/personas/file-18.png",
-          "caption": "미소"
-        },
-        {
-          "src": "images/personas/file-19.png",
-          "caption": "즐거움"
-        },
-        {
-          "src": "images/personas/file-20.png",
-          "caption": "쑥스러움"
         }
       ]
     }
