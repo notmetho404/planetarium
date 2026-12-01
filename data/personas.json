@@ -12,9 +12,7 @@
       "type": "현대판타지 / 딥홀",
       "age": "28",
       "role": "국가경계현상관리원 · 가이드",
-      "tone": "고요하고, 관찰력이 뛰어난 인물.",
       "quote": "“구월아~ 뭐 해?”",
-      "story": "낯선 도시에서 오래된 기록을 수집하는 사람. 다른 사람들의 비밀은 기억하면서도 자신의 과거에 대해서는 말을 아낀다. 어느 날, 자기 이름이 적힌 서류가 발견되면서 모든 이야기가 시작된다.\n\n※ 실제 캐릭터 정보가 아닌 디자인 확인용 임시 문구입니다.",
       "cover": "images/personas/file.png",
       "art": "moon",
       "gallery": [
@@ -107,6 +105,61 @@
           "src": "images/personas/2.png",
           "caption": "구월나희_키스2",
           "creditUrl": "https://x.com/bad_sajang/status/2125949794468454530"
+        },
+        {
+          "src": "images/personas/file-21.png",
+          "caption": "구월_에덴숨결",
+          "creditUrl": "https://x.com/_harulune/status/2127733567316971527"
+        },
+        {
+          "src": "images/personas/file-22.png",
+          "caption": "나희_에덴숨결",
+          "creditUrl": "https://x.com/_harulune/status/2127733567316971527"
+        },
+        {
+          "src": "images/personas/file-24.png",
+          "caption": "구월_리듬타기",
+          "creditUrl": "https://x.com/INKBISON99/status/2127668261261365537"
+        },
+        {
+          "src": "images/personas/file-23.png",
+          "caption": "나희_리듬타기",
+          "creditUrl": "https://x.com/INKBISON99/status/2127668261261365537"
+        },
+        {
+          "src": "images/personas/file-25.png",
+          "caption": "구월_인형빼꼼",
+          "creditUrl": "https://x.com/yeon__ing/status/2126273323776782794"
+        },
+        {
+          "src": "images/personas/file-26.png",
+          "caption": "나희_인형빼꼼",
+          "creditUrl": "https://x.com/yeon__ing/status/2126273323776782794"
+        },
+        {
+          "src": "images/personas/file-27.png",
+          "caption": "구월나희_질투",
+          "creditUrl": "https://x.com/pk01ccc/status/2127744221482516627"
+        },
+        {
+          "src": "images/personas/file-28.png",
+          "caption": "구월_리본목도리",
+          "creditUrl": "https://x.com/yeon__ing/status/2127283788074078385"
+        },
+        {
+          "src": "images/personas/file-29.png",
+          "caption": "나희_리본목도리",
+          "creditUrl": "https://x.com/yeon__ing/status/2127283788074078385"
+        },
+        {
+          "src": "images/personas/file-30.png",
+          "caption": "구월_물빛정원",
+          "creditUrl": "https://x.com/_harulune/status/2127622050126893414"
+        },
+        {
+          "src": "images/personas/file-31.png",
+          "caption": "나희_물빛정원",
+          "creditUrl": "https://x.com/_harulune/status/2127622050126893414"
         }
       ]
     },
