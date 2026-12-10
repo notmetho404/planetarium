@@ -24,6 +24,12 @@ content:
           - name: about
             label: "맨 아래 소개글"
             type: text
+          - name: bgmUrl
+            label: "배경음악 유튜브 링크 (비우면 버튼이 안 보여요)"
+            type: string
+          - name: bgmTitle
+            label: "배경음악 이름 (버튼에 표시 · 선택)"
+            type: string
 
       - name: personas
         label: "페르소나 목록 (위에 있는 순서대로 전시돼요)"
