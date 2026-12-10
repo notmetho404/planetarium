@@ -92,11 +92,12 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-grad
 #bgmHost{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9px;bottom:0;overflow:hidden}
 .bgm-box{position:fixed;z-index:130;right:29px;bottom:78px;display:flex;align-items:center;gap:10px}
 .bgm-box[hidden]{display:none}
-.bgm-btn{height:41px;max-width:300px;background:#171517cc;color:#e3dfd6;border:1px solid #e3dfd666;padding:0 16px;display:flex;gap:10px;align-items:center;font:12px var(--mono);letter-spacing:.14em;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,color .2s,border-color .2s}
+.bgm-btn{height:41px;flex:none;background:#171517cc;color:#e3dfd6;border:1px solid #e3dfd666;padding:0 16px;display:flex;gap:10px;align-items:center;font:12px var(--mono);letter-spacing:.14em;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,color .2s,border-color .2s}
 .bgm-btn:hover,.bgm-btn:focus-visible{border-color:#e6747c;color:#e6747c}
 .bgm-btn .bgm-ico{font-size:14px}
 .bgm-btn.on .bgm-ico{animation:bgmpulse 1.4s ease-in-out infinite}
-#bgmText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bgmText{white-space:nowrap;padding-right:2px}
+@media(max-width:750px){#bgmText{overflow:hidden;text-overflow:ellipsis}}
 .bgm-vol{-webkit-appearance:none;appearance:none;width:0;opacity:0;margin:0 -10px 0 0;height:18px;background:transparent;cursor:pointer;--v:60%;transition:width .25s,opacity .25s,margin .25s}
 .bgm-box:hover .bgm-vol,.bgm-box:focus-within .bgm-vol,body:has(.reader.open) .bgm-vol{width:84px;opacity:1;margin:0}
 .bgm-vol::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#e3dfd6 var(--v),#e3dfd64d var(--v))}
@@ -106,7 +107,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-grad
 @keyframes bgmpulse{50%{opacity:.35}}
 @media(max-width:750px){.bgm-box{right:auto;left:13px;bottom:13px}.bgm-btn{height:36px;padding:0 12px;max-width:55vw}.bgm-vol{display:none}}
 body:has(.reader.open) .bgm-box{top:10px;bottom:auto;right:110px}
-body:has(.reader.open) .bgm-btn{height:44px;max-width:240px;background:transparent;color:#171517;border-color:#17151766;backdrop-filter:none}
+body:has(.reader.open) .bgm-btn{height:44px;background:transparent;color:#171517;border-color:#17151766;backdrop-filter:none}
 body:has(.reader.open) .bgm-btn:hover,body:has(.reader.open) .bgm-btn:focus-visible{color:#a52a3a;border-color:#a52a3a}
 body:has(.reader.open) .bgm-vol::-webkit-slider-runnable-track{background:linear-gradient(90deg,#171517 var(--v),#1715174d var(--v))}
 body:has(.reader.open) .bgm-vol::-webkit-slider-thumb{background:#171517}
