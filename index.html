@@ -90,17 +90,28 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-grad
 .dday-date{font:12px var(--mono);letter-spacing:.12em;color:#5f5752}
 @media(max-width:600px){.name-row{flex-direction:column;align-items:flex-start;gap:0}.dday{align-items:flex-start;text-align:left;margin:-6px 0 24px;gap:6px}.dday-num{font-size:30px}.dday-label{font-size:19px}}
 #bgmHost{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9px;bottom:0;overflow:hidden}
-.bgm-btn{position:fixed;z-index:130;right:211px;bottom:27px;height:41px;max-width:300px;background:#171517cc;color:#e3dfd6;border:1px solid #e3dfd666;padding:0 16px;display:flex;gap:10px;align-items:center;font:12px var(--mono);letter-spacing:.14em;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,color .2s,border-color .2s}
-.bgm-btn[hidden]{display:none}
+.bgm-box{position:fixed;z-index:130;right:29px;bottom:78px;display:flex;align-items:center;gap:10px}
+.bgm-box[hidden]{display:none}
+.bgm-btn{height:41px;max-width:300px;background:#171517cc;color:#e3dfd6;border:1px solid #e3dfd666;padding:0 16px;display:flex;gap:10px;align-items:center;font:12px var(--mono);letter-spacing:.14em;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,color .2s,border-color .2s}
 .bgm-btn:hover,.bgm-btn:focus-visible{border-color:#e6747c;color:#e6747c}
 .bgm-btn .bgm-ico{font-size:14px}
 .bgm-btn.on .bgm-ico{animation:bgmpulse 1.4s ease-in-out infinite}
 #bgmText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bgm-vol{-webkit-appearance:none;appearance:none;width:0;opacity:0;margin:0 -10px 0 0;height:18px;background:transparent;cursor:pointer;--v:60%;transition:width .25s,opacity .25s,margin .25s}
+.bgm-box:hover .bgm-vol,.bgm-box:focus-within .bgm-vol,body:has(.reader.open) .bgm-vol{width:84px;opacity:1;margin:0}
+.bgm-vol::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#e3dfd6 var(--v),#e3dfd64d var(--v))}
+.bgm-vol::-moz-range-track{height:2px;background:#e3dfd64d}.bgm-vol::-moz-range-progress{height:2px;background:#e3dfd6}
+.bgm-vol::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#e3dfd6;border:0;margin-top:-4.5px}
+.bgm-vol::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#e3dfd6;border:0}
 @keyframes bgmpulse{50%{opacity:.35}}
-@media(max-width:750px){.bgm-btn{right:auto;left:13px;bottom:13px;height:36px;padding:0 12px;max-width:55vw}}
-body:has(.reader.open) .bgm-btn{top:10px;bottom:auto;right:110px;max-width:240px;left:auto;height:44px;background:transparent;color:#171517;border-color:#17151766;backdrop-filter:none}
+@media(max-width:750px){.bgm-box{right:auto;left:13px;bottom:13px}.bgm-btn{height:36px;padding:0 12px;max-width:55vw}.bgm-vol{display:none}}
+body:has(.reader.open) .bgm-box{top:10px;bottom:auto;right:110px}
+body:has(.reader.open) .bgm-btn{height:44px;max-width:240px;background:transparent;color:#171517;border-color:#17151766;backdrop-filter:none}
 body:has(.reader.open) .bgm-btn:hover,body:has(.reader.open) .bgm-btn:focus-visible{color:#a52a3a;border-color:#a52a3a}
-@media(max-width:750px){body:has(.reader.open) .bgm-btn{right:64px;width:44px;padding:0;justify-content:center;height:44px}body:has(.reader.open) #bgmText{display:none}}
+body:has(.reader.open) .bgm-vol::-webkit-slider-runnable-track{background:linear-gradient(90deg,#171517 var(--v),#1715174d var(--v))}
+body:has(.reader.open) .bgm-vol::-webkit-slider-thumb{background:#171517}
+body:has(.reader.open) .bgm-vol::-moz-range-progress{background:#171517}body:has(.reader.open) .bgm-vol::-moz-range-thumb{background:#171517}
+@media(max-width:750px){body:has(.reader.open) .bgm-box{right:64px;left:auto}body:has(.reader.open) .bgm-btn{width:44px;padding:0;justify-content:center}body:has(.reader.open) #bgmText{display:none}}
 </style>
 </head>
 <body>
@@ -142,7 +153,7 @@ body:has(.reader.open) .bgm-btn:hover,body:has(.reader.open) .bgm-btn:focus-visi
 <section class="afterword" aria-label="전시의 여백"><div class="vert-text">ANNOTATION / 000 — A NOTE FROM THE EDITOR</div><div class="flake" aria-hidden="true">✳</div><div class="seal">written & unwritten.</div><div class="big-quote">우리가 살지 않은<br>삶에도,<br><em>남겨 둔 이름</em>은 있다.<span>어떤 이야기는 닫힌 채 남고, 어떤 인물은 지금도 다른 세계를 걷는다.</span></div><div class="ribbon"><span>A PRIVATE COLLECTION</span><i>✳</i><span>NOT ALL LIVES ARE HERE YET.</span></div></section>
 <footer class="colophon" id="colophon"><div class="colophon-head">COLOPHON / WHO KEEPS THE AFTERIMAGES?</div><div class="rose" aria-hidden="true"></div><h2 class="signature">Buzzi<em>man.</em></h2><div class="colophon-details"><p>남의 세계에 들어가 다른 이름으로 살아보는 일을 좋아합니다. 여기에는 그렇게 다녀온 사람들의 얼굴과 말, 아직 끝나지 않은 이야기를 모아둡니다.</p><div class="small">COLLECTED BY / 부찌만<br>GENRE / NO RESTRICTIONS<br>CONDITION / PERPETUALLY UNFINISHED<br>EDITION / PERSONAL & UNOFFICIAL</div></div><div class="last"><span>© BUZZIMAN / A PERSONAL DESIGN CONCEPT</span><a href="#begin">RETURN TO THE FIRST PAGE ↑</a></div></footer>
 </main>
-<button class="bgm-btn" type="button" id="bgmBtn" hidden aria-label="배경음악 재생"><span class="bgm-ico">♪</span><span id="bgmText">PLAY</span></button><div id="bgmHost" aria-hidden="true"></div>
+<div class="bgm-box" id="bgmBox" hidden><input class="bgm-vol" id="bgmVol" type="range" min="0" max="100" value="60" aria-label="음량"><button class="bgm-btn" type="button" id="bgmBtn" aria-label="배경음악 재생"><span class="bgm-ico">♪</span><span id="bgmText">PLAY</span></button></div><div id="bgmHost" aria-hidden="true"></div>
 <button class="trigger-index" type="button" id="indexTrigger" aria-haspopup="dialog" aria-controls="indexSheet"><span class="cross">✳</span> NAME INDEX <span>↗</span></button>
 <div class="index-sheet" role="dialog" aria-modal="true" aria-label="이름 목록" id="indexSheet"><div class="index-top"><span>AFTERIMAGE / INDEX OF NAMES</span><button class="close-plain" id="indexClose">CLOSE ✕</button></div><h2 class="index-title">Who was I?</h2><div id="indexRows"></div></div>
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="페르소나 기록"><div class="reader-top"><span>A / AFTERIMAGE — PRIVATE READING ROOM</span><span id="readerProgress">FOLIO 01 OF 06</span><button class="reader-close" id="readerClose" aria-label="소개 닫기">×</button></div><div class="spread"><div class="spread-visual"><div class="sv-bg"></div><div class="sv-sigil"><div class="visual-art" id="readerVisual"></div></div><div class="sv-micro" id="readerMicro">PLATE 01 / IDENTITY STUDY</div><div class="sv-name" id="readerEng">S.</div><div class="sv-number" id="readerNum">01</div></div><div class="spread-copy"><div class="red-date" id="readerFile">ARCHIVE NO. 001 / A HUMAN TRACE</div><div class="name-row"><div class="name-col"><h2 id="readerName">서리안</h2><div class="sub-name" id="readerLatin">S E O R I A N</div></div><div class="dday" id="readerDday" hidden><span class="dday-label" id="readerDdayLabel"></span><span class="dday-num" id="readerDdayNum"></span><span class="dday-date" id="readerDdayDate"></span></div></div><hr class="inkline"><p class="epigraph" id="readerQuote">“완전히 다른 삶이었지만, 분명 나의 기억이었다.”</p><div class="reader-tabs" role="tablist" aria-label="기록 유형"><button class="reader-tab current" data-pane="profile" role="tab" aria-selected="true">01 / PROFILE</button><button class="reader-tab" data-pane="story" role="tab" aria-selected="false">02 / FRAGMENTS</button><button class="reader-tab" data-pane="assets" role="tab" aria-selected="false">03 / VISUALS</button></div><div class="reader-pane on" id="pane-profile" role="tabpanel"><dl class="fields" id="readerFields"></dl></div><div class="reader-pane" id="pane-story" role="tabpanel"><div class="story" id="readerStory"></div></div><div class="reader-pane" id="pane-assets" role="tabpanel"><p style="font:12px var(--mono);letter-spacing:.12em;color:#73635c;margin:0 0 16px">REPLACEABLE VISUAL SLOTS / 3 STUDIES</p><div class="assets" id="readerAssets"></div></div><div class="reader-bottom"><button type="button" id="readerPrev">← PREVIOUS TRACE</button><button type="button" id="readerNext">NEXT TRACE →</button></div></div></div></div>
@@ -225,11 +236,13 @@ window.addEventListener('resize',()=>{clearTimeout(window.__fitT);window.__fitT=
 let bgmPlayer=null,bgmId='',bgmOn=false,bgmApi=0;
 function ytId(u){u=String(u||'').trim();const m=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);return m?m[1]:''}
 function ytList(u){const m=String(u||'').match(/[?&]list=([\w-]+)/);return m?m[1]:''}
+function bgmVol(){let v=60;try{const k=localStorage.getItem('bgmVol');if(k!==null)v=Math.max(0,Math.min(100,Number(k)))}catch(e){}return v}
+(()=>{const r=document.getElementById('bgmVol');r.value=bgmVol();const paint=()=>r.style.setProperty('--v',r.value+'%');paint();r.addEventListener('input',()=>{paint();try{localStorage.setItem('bgmVol',r.value)}catch(e){}if(bgmPlayer&&bgmPlayer.setVolume)bgmPlayer.setVolume(Number(r.value))})})();
 function setBgmUi(){const b=document.getElementById('bgmBtn');b.classList.toggle('on',bgmOn);document.getElementById('bgmText').textContent=b.dataset.title||(bgmOn?'PLAYING':'PLAY');b.setAttribute('aria-label',bgmOn?'배경음악 일시정지':'배경음악 재생')}
 function makeBgm(){if(bgmPlayer||!window.YT||!YT.Player||!bgmId)return;const list=ytList(document.getElementById('bgmBtn').dataset.url);
-bgmPlayer=new YT.Player('bgmHost',{height:'1',width:'1',videoId:bgmId,playerVars:Object.assign({playsinline:1,controls:0,disablekb:1,loop:1,playlist:bgmId},list?{list:list}:{}),events:{onReady:()=>{bgmPlayer.setVolume(60)},onStateChange:e=>{if(e.data===0){bgmPlayer.seekTo(0);bgmPlayer.playVideo()}if(e.data===1){bgmOn=true;setBgmUi()}if(e.data===2){bgmOn=false;setBgmUi()}},onError:()=>{bgmOn=false;const b=document.getElementById('bgmBtn');b.dataset.title='재생할 수 없는 영상';setBgmUi()}}})}
-function setupBgm(url,title){const b=document.getElementById('bgmBtn');const id=ytId(url);if(!id){b.hidden=true;if(bgmPlayer){try{bgmPlayer.pauseVideo()}catch(e){}}bgmOn=false;return}
-b.hidden=false;b.dataset.url=url;b.dataset.title=String(title||'').trim().slice(0,28);
+bgmPlayer=new YT.Player('bgmHost',{height:'1',width:'1',videoId:bgmId,playerVars:Object.assign({playsinline:1,controls:0,disablekb:1,loop:1,playlist:bgmId},list?{list:list}:{}),events:{onReady:()=>{bgmPlayer.setVolume(bgmVol())},onStateChange:e=>{if(e.data===0){bgmPlayer.seekTo(0);bgmPlayer.playVideo()}if(e.data===1){bgmOn=true;setBgmUi()}if(e.data===2){bgmOn=false;setBgmUi()}},onError:()=>{bgmOn=false;const b=document.getElementById('bgmBtn');b.dataset.title='재생할 수 없는 영상';setBgmUi()}}})}
+function setupBgm(url,title){const b=document.getElementById('bgmBtn');const id=ytId(url);if(!id){document.getElementById('bgmBox').hidden=true;if(bgmPlayer){try{bgmPlayer.pauseVideo()}catch(e){}}bgmOn=false;return}
+document.getElementById('bgmBox').hidden=false;b.dataset.url=url;b.dataset.title=String(title||'').trim().slice(0,28);
 if(id!==bgmId){bgmId=id;bgmOn=false;if(bgmPlayer){try{bgmPlayer.loadVideoById(id)}catch(e){}bgmPlayer.pauseVideo&&bgmPlayer.pauseVideo()}}
 setBgmUi();
 if(!bgmApi){bgmApi=1;window.onYouTubeIframeAPIReady=makeBgm;const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}else makeBgm()}
